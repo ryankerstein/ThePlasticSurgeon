@@ -87,22 +87,11 @@ export default function Footer() {
         <div className="border-t border-gray-800 mt-8 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center text-gray-400">
             <div className="text-center md:text-left">
-              <p>&copy; 2025 Professor Ryan Kerstein. Operating within Buckinghamshire Healthcare NHS Trust.</p>
+              <p>&copy; {new Date().getFullYear()} Professor Ryan Kerstein. Operating within Buckinghamshire Healthcare NHS Trust.</p>
               <p className="mt-1 text-sm">
                 TheSurgeon.io Ltd (UK Company No. 13552195)
               </p>
             </div>
-            <p className="mt-2 md:mt-0">
-              Interested in health technology? Visit{" "}
-              <a 
-                href="https://thesurgeon.io" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-blue-400 hover:text-blue-300 transition-colors duration-200"
-              >
-                thesurgeon.io
-              </a>
-            </p>
           </div>
         </div>
       </div>
