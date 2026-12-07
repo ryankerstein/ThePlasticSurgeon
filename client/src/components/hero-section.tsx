@@ -50,25 +50,6 @@ export default function HeroSection() {
                 Our Services
               </button>
             </div>
-            
-            <div className="inline-flex items-center gap-2 bg-gray-100 px-4 py-2 rounded-lg">
-              <svg className="w-4 h-4 text-medical-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-              <span className="text-gray-700 text-sm">
-                Looking for Medtech and Health Innovation expertise?<br />
-                Visit{" "}
-                <a 
-                  href="https://thesurgeon.io" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-medical-blue font-medium hover:text-blue-800 transition-colors"
-                >
-                  thesurgeon.io
-                </a>
-                {" "}for my Medtech practice
-              </span>
-            </div>
           </div>
           <div className="order-1 lg:order-2">
             <img 
