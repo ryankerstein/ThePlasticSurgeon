@@ -8,7 +8,7 @@ export default function FacilitiesSection() {
           </h2>
           <p className="text-xl text-medical-gray max-w-3xl mx-auto">
             I see private patients through Buckinghamshire Private Healthcare at two Buckinghamshire hospitals.
-            You do not need a GP referral to book.
+            Self-pay patients do not need a GP referral. Some insurers ask for one, so please check with yours.
           </p>
         </div>
 
@@ -36,7 +36,7 @@ export default function FacilitiesSection() {
                 <ul className="space-y-1 text-medical-gray">
                   <li>Recognised by all major UK health insurers except AXA</li>
                   <li>Self-pay patients welcome</li>
-                  <li>No GP referral needed</li>
+                  <li>No GP referral needed for self-pay; some insurers require one</li>
                 </ul>
               </div>
             </div>
