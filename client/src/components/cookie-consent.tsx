@@ -36,7 +36,7 @@ export default function CookieConsent() {
               This helps us provide better healthcare information and services.
             </p>
             <p className="text-xs text-gray-500 mt-1">
-              By clicking "Accept All", you consent to our use of cookies for analytics and website optimization. 
+              By clicking "Accept All", you consent to our use of cookies for analytics and website optimisation. 
               You can change your preferences at any time.
             </p>
           </div>

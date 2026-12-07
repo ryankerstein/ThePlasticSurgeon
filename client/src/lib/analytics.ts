@@ -7,21 +7,29 @@ declare global {
   }
 }
 
-// Initialize Google Analytics with Consent Mode
-export const initGA = () => {
-  const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID;
+const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID || 'G-JRFZM34LNK';
+let analyticsStarted = false;
 
-  if (!measurementId) {
-    console.warn('Missing required Google Analytics key: VITE_GA_MEASUREMENT_ID');
-    return;
-  }
+// Load analytics only after the visitor has accepted cookies.
+// Nothing is loaded and no cookies are set before this is called.
+export const startAnalytics = () => {
+  if (analyticsStarted || typeof window === 'undefined') return;
+  analyticsStarted = true;
+  initGA();
+  initClarity();
+};
 
-  // Initialize gtag function first
+// Initialize Google Analytics (called only via startAnalytics)
+const initGA = () => {
+  const measurementId = GA_MEASUREMENT_ID;
+
+  // gtag.js only processes the arguments object, so this must not use rest parameters
   window.dataLayer = window.dataLayer || [];
-  function gtag(...args: any[]) {
-    window.dataLayer.push(args);
-  }
-  window.gtag = gtag;
+  window.gtag = function () {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer.push(arguments);
+  };
+  const gtag = window.gtag;
 
   // Add Google Analytics script to the head
   const script1 = document.createElement('script');
@@ -37,14 +45,11 @@ export const initGA = () => {
   });
 };
 
-// Initialize Microsoft Clarity
-export const initClarity = () => {
+// Initialize Microsoft Clarity (called only via startAnalytics, and only if configured)
+const initClarity = () => {
   const clarityProjectId = import.meta.env.VITE_CLARITY_PROJECT_ID;
 
-  if (!clarityProjectId) {
-    console.warn('Missing required Microsoft Clarity key: VITE_CLARITY_PROJECT_ID');
-    return;
-  }
+  if (!clarityProjectId) return;
 
   // Microsoft Clarity tracking script
   (function(c: any, l: any, a: any, r: any, i: any, t?: any, y?: any) {
@@ -63,10 +68,7 @@ export const initClarity = () => {
 export const trackPageView = (url: string) => {
   if (typeof window === 'undefined' || !window.gtag) return;
   
-  const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID;
-  if (!measurementId) return;
-  
-  window.gtag('config', measurementId, {
+  window.gtag('config', GA_MEASUREMENT_ID, {
     page_path: url,
     page_title: document.title,
     page_location: window.location.origin + url
