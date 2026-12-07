@@ -55,7 +55,7 @@ export default function Navigation() {
                 onClick={() => scrollToSection('facilities')}
                 className="text-gray-700 hover:text-medical-blue transition-colors duration-200 font-medium"
               >
-                Facilities
+                Clinics
               </button>
               <button 
                 onClick={() => scrollToSection('contact')}
@@ -110,7 +110,7 @@ export default function Navigation() {
                 onClick={() => scrollToSection('facilities')}
                 className="block px-3 py-2 text-gray-700 hover:text-medical-blue transition-colors duration-200 font-medium w-full text-left"
               >
-                Facilities
+                Clinics
               </button>
               <button 
                 onClick={() => scrollToSection('contact')}

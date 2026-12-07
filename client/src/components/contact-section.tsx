@@ -42,7 +42,7 @@ export default function ContactSection() {
       
       toast({
         title: "Message Sent",
-        description: "Thank you for your inquiry. We will contact you shortly.",
+        description: "Thank you for your enquiry. We will contact you shortly.",
       });
       setFormData({
         firstName: "",
@@ -59,7 +59,7 @@ export default function ContactSection() {
       
       toast({
         title: "Error",
-        description: error.message || "There was an error submitting your inquiry. Please try again.",
+        description: error.message || "There was an error submitting your enquiry. Please try again.",
         variant: "destructive",
       });
     },
@@ -94,11 +94,11 @@ export default function ContactSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-            Get in <span className="text-medical-blue">Touch</span>
+            Book a <span className="text-medical-blue">Private Consultation</span>
           </h2>
           <p className="text-xl text-medical-gray max-w-3xl mx-auto">
-            Ready to discuss your treatment options? Contact us to schedule a consultation 
-            and take the first step towards your surgical care.
+            Send a message below and my secretary will reply with appointment options at Stoke Mandeville
+            or Amersham. Insured and self-pay patients are welcome, and no GP referral is needed.
           </p>
         </div>
 
@@ -116,8 +116,8 @@ export default function ContactSection() {
                   </svg>
                 </div>
                 <div>
-                  <h4 className="text-xl font-semibold text-gray-900">Primary Contact</h4>
-                  <p className="text-medical-gray">Practice Manager</p>
+                  <h4 className="text-xl font-semibold text-gray-900">Private bookings</h4>
+                  <p className="text-medical-gray">Handled by my secretary</p>
                 </div>
               </div>
               <div className="space-y-4">
@@ -125,7 +125,7 @@ export default function ContactSection() {
                   <svg className="w-5 h-5 text-medical-blue mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                   </svg>
-                  <span className="text-gray-700 font-medium">Please use the contact form for all inquiries</span>
+                  <span className="text-gray-700 font-medium">Please use the form to request an appointment</span>
                 </div>
               </div>
             </div>
@@ -141,7 +141,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <h4 className="text-xl font-semibold text-gray-900">Location</h4>
-                  <p className="text-medical-gray">Operating Area</p>
+                  <p className="text-medical-gray">Private clinics</p>
                 </div>
               </div>
               <div className="space-y-4">
@@ -150,13 +150,13 @@ export default function ContactSection() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
-                  <span className="text-gray-700">Buckinghamshire, UK</span>
+                  <span className="text-gray-700">Stoke Mandeville Hospital, Aylesbury</span>
                 </div>
                 <div className="flex items-center">
                   <svg className="w-5 h-5 text-accent-blue mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                   </svg>
-                  <span className="text-gray-700">Buckinghamshire Healthcare NHS Trust</span>
+                  <span className="text-gray-700">Amersham Hospital, Amersham</span>
                 </div>
               </div>
             </div>
@@ -237,8 +237,8 @@ export default function ContactSection() {
                     <SelectValue placeholder="Select a service" />
                   </SelectTrigger>
                   <SelectContent>
+                    <SelectItem value="skin-cancer">Skin cancer or a worrying mole</SelectItem>
                     <SelectItem value="plastic-surgery">Routine Plastic Surgery</SelectItem>
-                    <SelectItem value="skin-cancer">Skin Cancer Treatment</SelectItem>
                     <SelectItem value="consultation">General Consultation</SelectItem>
                     <SelectItem value="other">Other</SelectItem>
                   </SelectContent>
@@ -254,7 +254,7 @@ export default function ContactSection() {
                   value={formData.message}
                   onChange={(e) => handleInputChange("message", e.target.value)}
                   rows={4}
-                  placeholder="Please describe your inquiry or any questions you may have..."
+                  placeholder="Briefly describe what you would like to be seen for, and whether you are insured or self-pay"
                   required
                   className="focus:ring-medical-blue focus:border-medical-blue"
                 />

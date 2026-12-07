@@ -20,15 +20,68 @@ export default function ServicesSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-            Plastic Surgery & <span className="text-medical-blue">Skin Cancer Services</span>
+            Skin Cancer & <span className="text-medical-blue">Plastic Surgery</span>
           </h2>
           <p className="text-xl text-medical-gray max-w-3xl mx-auto">
-            Expert plastic surgeon providing comprehensive skin cancer treatment and plastic surgery services 
-            in Buckinghamshire NHS Trust with advanced surgical techniques and exceptional patient care.
+            Assessment, removal and reconstruction for skin cancers and other skin lesions, with private
+            appointments at Stoke Mandeville and Amersham.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+          {/* Skin Cancer Operations Card */}
+          <div className="bg-light-gray rounded-xl p-8 hover:shadow-lg transition-shadow duration-300">
+            <div className="flex items-center mb-6">
+              <div className="w-12 h-12 bg-accent-blue rounded-lg flex items-center justify-center mr-4">
+                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900">Skin Cancer Operations</h3>
+            </div>
+            <img 
+              src={skinExamImage} 
+              alt="Woman examining a mole on her shoulder in front of a mirror - skin cancer self-examination" 
+              className="rounded-lg w-full h-48 object-cover object-center mb-6"
+              style={{ objectPosition: '50% 60%' }}
+            />
+            <p className="text-medical-gray mb-6 leading-relaxed">
+              Assessment and surgical removal of skin cancers, including basal cell carcinoma, squamous cell
+              carcinoma and melanoma, aiming for complete removal while keeping as much healthy skin as possible.
+            </p>
+            <ul className="space-y-3 mb-6">
+              <li className="flex items-center text-gray-700">
+                <div className="w-2 h-2 bg-accent-blue rounded-full mr-3"></div>
+                Assessment of moles and skin lesions
+              </li>
+              <li className="flex items-center text-gray-700">
+                <div className="w-2 h-2 bg-accent-blue rounded-full mr-3"></div>
+                Skin cancer excision
+              </li>
+              <li className="flex items-center text-gray-700">
+                <div className="w-2 h-2 bg-accent-blue rounded-full mr-3"></div>
+                Wide local excision
+              </li>
+              <li className="flex items-center text-gray-700">
+                <div className="w-2 h-2 bg-accent-blue rounded-full mr-3"></div>
+                Reconstruction with skin flaps and grafts
+              </li>
+              <li className="flex items-center text-gray-700">
+                <div className="w-2 h-2 bg-accent-blue rounded-full mr-3"></div>
+                Multidisciplinary team care where needed
+              </li>
+            </ul>
+            <button 
+              onClick={() => handleServiceClick('Skin Cancer Operations')}
+              className="text-accent-blue font-semibold hover:text-soft-blue transition-colors duration-200 flex items-center"
+            >
+              Learn More 
+              <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
           {/* Routine Plastic Surgery Card */}
           <div className="bg-light-gray rounded-xl p-8 hover:shadow-lg transition-shadow duration-300">
             <div className="flex items-center mb-6">
@@ -45,8 +98,7 @@ export default function ServicesSection() {
               className="rounded-lg w-full h-48 object-cover mb-6"
             />
             <p className="text-medical-gray mb-6 leading-relaxed">
-              Comprehensive plastic surgery procedures designed to enhance function and appearance, 
-              utilising advanced techniques for optimal patient satisfaction and recovery.
+              Plastic surgery to restore function and appearance after injury, surgery or scarring.
             </p>
             <ul className="space-y-3 mb-6">
               <li className="flex items-center text-gray-700">
@@ -73,59 +125,6 @@ export default function ServicesSection() {
               </svg>
             </button>
           </div>
-
-          {/* Skin Cancer Operations Card */}
-          <div className="bg-light-gray rounded-xl p-8 hover:shadow-lg transition-shadow duration-300">
-            <div className="flex items-center mb-6">
-              <div className="w-12 h-12 bg-accent-blue rounded-lg flex items-center justify-center mr-4">
-                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                </svg>
-              </div>
-              <h3 className="text-2xl font-bold text-gray-900">Skin Cancer Operations</h3>
-            </div>
-            <img 
-              src={skinExamImage} 
-              alt="Woman examining a mole on her shoulder in front of a mirror - skin cancer self-examination" 
-              className="rounded-lg w-full h-48 object-cover object-center mb-6"
-              style={{ objectPosition: '50% 60%' }}
-            />
-            <p className="text-medical-gray mb-6 leading-relaxed">
-              Expert diagnosis and surgical treatment of skin cancers, employing precise techniques 
-              to ensure complete removal while preserving healthy tissue and function.
-            </p>
-            <ul className="space-y-3 mb-6">
-              <li className="flex items-center text-gray-700">
-                <div className="w-2 h-2 bg-accent-blue rounded-full mr-3"></div>
-                Full skin cancer treatment
-              </li>
-              <li className="flex items-center text-gray-700">
-                <div className="w-2 h-2 bg-accent-blue rounded-full mr-3"></div>
-                MDT (Multidisciplinary Team) care
-              </li>
-              <li className="flex items-center text-gray-700">
-                <div className="w-2 h-2 bg-accent-blue rounded-full mr-3"></div>
-                Early detection and diagnosis
-              </li>
-              <li className="flex items-center text-gray-700">
-                <div className="w-2 h-2 bg-accent-blue rounded-full mr-3"></div>
-                Wide local excisions
-              </li>
-              <li className="flex items-center text-gray-700">
-                <div className="w-2 h-2 bg-accent-blue rounded-full mr-3"></div>
-                Reconstructive closure
-              </li>
-            </ul>
-            <button 
-              onClick={() => handleServiceClick('Skin Cancer Operations')}
-              className="text-accent-blue font-semibold hover:text-soft-blue transition-colors duration-200 flex items-center"
-            >
-              Learn More 
-              <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
         </div>
 
         {/* Additional Services Grid */}
@@ -144,14 +143,14 @@ export default function ServicesSection() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
             </svg>
             <h4 className="text-lg font-semibold text-gray-900 mb-2">Patient Care Support</h4>
-            <p className="text-medical-gray text-sm">Comprehensive care from consultation through recovery</p>
+            <p className="text-medical-gray text-sm">The same consultant from first appointment through to recovery</p>
           </div>
           <div className="text-center p-6 border border-gray-200 rounded-lg hover:border-medical-blue transition-colors duration-200">
             <svg className="w-12 h-12 text-medical-blue mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <h4 className="text-lg font-semibold text-gray-900 mb-2">Follow-up Care</h4>
-            <p className="text-medical-gray text-sm">Ongoing monitoring and support for optimal healing</p>
+            <p className="text-medical-gray text-sm">Wound checks, results and follow-up after your procedure</p>
           </div>
         </div>
       </div>
